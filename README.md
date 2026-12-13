@@ -100,3 +100,50 @@
 | CatBoost + LightGBM | **0.299636** | 0.29637302 |
 
 На тесте блендинг не дал прироста, поэтому в качестве итогового решения оставил CatBoostRanker.
+
+## Запуск проекта
+
+Для работы используется Python 3.12 и пакетный менеджер [uv](https://docs.astral.sh/uv/).
+
+### 1. Установка зависимостей
+
+Из корневой директории проекта выполнить:
+
+```bash
+uv sync
+```
+
+### 2. Подготовка данных
+
+Скачать датасет из условия задания и положить файлы в директорию `data/`:
+
+```text
+data/
+├── train.csv.gz
+└── test.csv.gz
+```
+
+### 3. Запуск ноутбуков
+
+В качестве Python-окружения выбрать созданное uv виртуальное окружение `.venv`.
+
+Ноутбуки запускать в следующем порядке:
+
+1. [eda.ipynb](notebooks/eda.ipynb) - разведочный анализ данных (опционально).
+2. [CatBoostRanker.ipynb](notebooks/CatBoostRanker.ipynb) - обучение CatBoost.
+3. [LGBMRanker.ipynb](notebooks/LGBMRanker.ipynb) - обучение LightGBM.
+4. [blending.ipynb](notebooks/blending.ipynb) - подбор весов ансамбля.
+
+CatBoost обучается на GPU, LightGBM - на CPU.
+
+Модели, параметры, OOF-предсказания и прогнозы на тесте автоматически сохраняются в директории `artifacts/`.
+
+Для воспроизведения лучшего решения достаточно запустить `CatBoostRanker.ipynb`.
+
+### 4. Формирование submission
+
+Для упаковки предсказаний лучшей модели выполнить из корня проекта:
+
+```bash
+uv run python scripts/pack_submission.py CatBoostRanker_submission.csv --candidates data/test.csv.gz --output CatBoostRanker_submission-top10.txt
+```
