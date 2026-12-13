@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+data/
+catboost_gpu_optuna.db
+artifacts
+
+# submissions
+CatBoostRanker_submission.csv
+LGBMRanker_submission.csv
+blending_submission.csv
